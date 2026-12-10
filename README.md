@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # TeamSync - Team Collaboration Platform
 
 A full-stack web app for distributed teams: **chat, file sharing and collaborative work** in one place.
@@ -82,3 +83,7 @@ Use **GitLens** to browse history and **Live Share** to code together.
 
 ## Before deploying
 Set a strong secret: `JWT_SECRET=some-long-random-string`. Use HTTPS, and move to a hosted database if the team is large.
+=======
+# team-collaboration-platform
+Team Collaboration Platform – Hackathon
+>>>>>>> 43797094483118ccf55cf0d61c72f06ce69d8efa
