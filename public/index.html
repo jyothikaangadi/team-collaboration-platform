@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeamSync | Team Collaboration Platform</title>
+<meta name="description" content="TeamSync: chat channels, file sharing, kanban board and shared notes for distributed teams.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- LOGIN / REGISTER -->
+<div class="auth" id="auth">
+  <div class="auth-card">
+    <h1>Team<span>Sync</span></h1>
+    <p class="sub" id="authSub">Log in to your team workspace.</p>
+    <label for="username">Username</label>
+    <input id="username" autocomplete="username" maxlength="20">
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password">
+    <button class="btn" id="authBtn">Log in</button>
+    <p class="error" id="authError" role="alert"></p>
+    <p class="switch"><span id="switchText">New here?</span> <button id="switchBtn">Create an account</button></p>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <div class="brand">Team<span>Sync</span></div>
+
+    <div class="group" id="viewNav">
+      <h4>Workspace</h4>
+      <button class="nav-btn active" data-view="chat">Chat</button>
+      <button class="nav-btn" data-view="files">Files</button>
+      <button class="nav-btn" data-view="board">Task board</button>
+      <button class="nav-btn" data-view="notes">Shared notes</button>
+    </div>
+
+    <div class="group">
+      <h4>Channels <button id="newChannel" title="Create channel" aria-label="Create channel">+</button></h4>
+      <div id="channelList"></div>
+    </div>
+
+    <div class="group">
+      <h4>Online now</h4>
+      <ul class="online" id="onlineList"></ul>
+    </div>
+
+    <div class="you"><span id="meName"></span><button class="btn ghost" id="logout">Log out</button></div>
+  </aside>
+
+  <main>
+    <div class="topbar"><h2 id="title">general</h2><span class="status" id="status"></span></div>
+
+    <section class="view active" id="view-chat">
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <div class="composer">
+        <input id="msgInput" placeholder="Write a message" aria-label="Message" maxlength="2000">
+        <button class="btn" id="sendBtn">Send</button>
+      </div>
+    </section>
+
+    <section class="view" id="view-files">
+      <div class="drop" id="drop">
+        Drop files here or <label>browse<input type="file" id="fileInput" multiple></label>
+        <p class="hint">Up to 10 MB per file. Everyone on the team can download.</p>
+      </div>
+      <div id="fileList"></div>
+    </section>
+
+    <section class="view" id="view-board">
+      <div class="addtask">
+        <input id="taskInput" placeholder="Add a task" aria-label="New task" maxlength="200">
+        <button class="btn" id="addTask">Add task</button>
+      </div>
+      <div class="board" id="board"></div>
+    </section>
+
+    <section class="view" id="view-notes">
+      <textarea id="notes" placeholder="Write meeting notes, decisions or links. Everyone sees the latest version." aria-label="Shared notes"></textarea>
+      <p class="hint" id="notesInfo"></p>
+    </section>
+  </main>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
